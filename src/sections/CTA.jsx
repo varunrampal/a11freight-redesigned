@@ -19,7 +19,7 @@ export default function CTA() {
 
 
 <div className="mt-6 text-sm text-white/75">
-<div><span className="font-semibold text-white">Hours:</span> Mon–Sat</div>
+<div><span className="font-semibold text-white">Hours:</span> Mon–Sat 8 AM–4:30 PM</div>
 <div><span className="font-semibold text-white">Coverage:</span> Fraser Valley + BC</div>
 </div>
 </div>

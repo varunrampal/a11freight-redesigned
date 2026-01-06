@@ -2,6 +2,7 @@ import Container from "../components/Container";
 import { Button } from "../components/Button";
 import { Badge } from "../components/Badge";
 import { useMemo, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 function Field({ label, ...props }) {
   return (
@@ -50,26 +51,55 @@ export default function Hero() {
     );
   }, [form]);
 
+  // const onSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   console.log("Quote Request:", form);
+
+  //   alert("Thanks! Your quote request was submitted. We’ll contact you shortly.");
+  //   setForm({
+  //     pickupCity: "",
+  //     deliveryCity: "",
+  //     pieces: "",
+  //     weight: "",
+  //     pickupDate: "",
+  //     name: "",
+  //     phone: "",
+  //     email: "",
+  //     notes: "",
+  //   });
+  // };
+
   const onSubmit = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    // TODO: connect to your backend/email service
-    // Example: POST to /api/quote (Netlify/Render/etc.)
-    console.log("Quote Request:", form);
-
-    alert("Thanks! Your quote request was submitted. We’ll contact you shortly.");
-    setForm({
-      pickupCity: "",
-      deliveryCity: "",
-      pieces: "",
-      weight: "",
-      pickupDate: "",
-      name: "",
-      phone: "",
-      email: "",
-      notes: "",
-    });
+  const payload = {
+    pickup_city: form.pickupCity,
+    delivery_city: form.deliveryCity,
+    freight_type: form.freightType || "LTL",
+    pieces: form.pieces || "",
+    weight: form.weight || "",
+    pickup_date: form.pickupDate || "",
+    name: form.name || "",
+    phone: form.phone || "",
+    email: form.email || "",
+    notes: form.notes || "",
   };
+
+  try {
+    await emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      payload,
+      { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
+    );
+
+    alert("✅ Quote sent! Dispatch will contact you shortly.");
+  } catch (err) {
+    console.error(err);
+    alert("❌ Failed to send quote. Please try again or email info@a11freight.com.");
+  }
+};
 
   return (
     <section className="relative overflow-hidden bg-brand-soft">
