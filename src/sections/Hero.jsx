@@ -231,13 +231,13 @@ export default function Hero() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Field
                 label="Phone"
-                placeholder="(604) 000-0000"
+                placeholder="604-000-0000"
                 value={form.phone}
                 onChange={(e) => setForm((s) => ({ ...s, phone: e.target.value }))}
               />
               <Field
                 label="Email"
-                placeholder="dispatch@a11freight.com"
+                placeholder="your@email.com"
                 value={form.email}
                 onChange={(e) => setForm((s) => ({ ...s, email: e.target.value }))}
               />
